@@ -1,0 +1,1200 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..900&family=Caveat:wght@500;600;700&display=swap");
+
+/* =========================================================
+   ABOUT — same 3D room / ribbon / marquee animation,
+   styled like the HERO: cream paper, black ink, soft grey type,
+   DM Sans + handwritten Caveat notes, pill navbar.
+   ========================================================= */
+
+.about-section {
+     --paper: #faf9f6;
+     --paper-2: #f1efea;
+     --paper-3: #e7e4dd;
+     --ink: #171717;
+     --grey: #a6a6a6;
+     --grey-2: #c9c7c2;
+     --text: #666;
+     --muted: #999;
+
+     --sans: "DM Sans", sans-serif;
+     --hand: "Caveat", cursive;
+
+     position: relative;
+     width: 100%;
+     background: var(--paper);
+     color: var(--ink);
+     font-family: var(--sans);
+     overflow: hidden;
+}
+
+/* =========================================================
+   1. ROOM
+   ========================================================= */
+
+.about-pin {
+     position: relative;
+     width: 100%;
+     height: 100vh;
+     min-height: 560px;
+     overflow: hidden;
+     background: var(--paper);
+}
+
+.about-viewport {
+     position: absolute;
+     inset: 0;
+     perspective: 800px;
+     perspective-origin: 50% 50%;
+}
+
+.about-room {
+     --depth: 1050px;
+
+     position: absolute;
+     inset: 0;
+     transform-style: preserve-3d;
+     will-change: transform;
+}
+
+.about-walls {
+     position: absolute;
+     inset: 0;
+     transform-style: preserve-3d;
+}
+
+.wall {
+     position: absolute;
+     overflow: hidden;
+     backface-visibility: hidden;
+     background: var(--paper);
+     color: var(--ink);
+}
+
+/* small spaced labels — same as "FULL STACK DEVELOPER" in the hero */
+.wmono {
+     position: absolute;
+     z-index: 2;
+     font-family: var(--sans);
+     font-size: 14px;
+     font-weight: 700;
+     letter-spacing: 5px;
+     text-transform: uppercase;
+     white-space: nowrap;
+     color: var(--ink);
+}
+
+/* ---- LEFT WALL ---- */
+
+.wall-left {
+     left: 0;
+     top: 0;
+     width: var(--depth);
+     height: 100%;
+     transform-origin: left center;
+     transform: rotateY(90deg);
+     display: flex;
+     align-items: center;
+     background: var(--paper-2);
+}
+
+.wl-tag {
+     top: 7%;
+     left: 6%;
+     font-size: 18px;
+}
+
+.wl-far {
+     top: 6%;
+     right: 4%;
+     font-family: var(--hand);
+     font-size: 34px;
+     font-weight: 600;
+     letter-spacing: 0;
+     text-transform: none;
+     transform: rotate(-6deg);
+}
+
+.wl-word {
+     display: flex;
+     flex-direction: column;
+     padding-left: 5%;
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: 40vh;
+     line-height: 0.82;
+     letter-spacing: -0.075em;
+     color: var(--grey);
+}
+
+.wl-word span:last-child {
+     color: var(--ink);
+}
+
+/* ---- TOP WALL (ceiling) ---- */
+
+.wall-top {
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: var(--depth);
+     transform-origin: center top;
+     transform: rotateX(-90deg);
+     display: grid;
+     grid-template-rows: 30% 70%;
+}
+
+.wt-near {
+     position: relative;
+     display: flex;
+     align-items: flex-end;
+     justify-content: center;
+     overflow: hidden;
+     background: var(--paper);
+}
+
+.wt-corner-l {
+     top: 12%;
+     left: 3%;
+}
+
+.wt-corner-r {
+     top: 12%;
+     right: 3%;
+}
+
+.wt-name {
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: 12vw;
+     line-height: 0.8;
+     letter-spacing: -0.07em;
+     white-space: nowrap;
+     color: var(--grey);
+     transform: scaleY(1.4);
+     transform-origin: center bottom;
+}
+
+.wt-far {
+     position: relative;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     overflow: hidden;
+     background: var(--ink);
+     color: var(--paper);
+}
+
+.wt-band-l,
+.wt-band-r {
+     top: 6%;
+     font-size: 12px;
+     color: var(--grey);
+}
+
+.wt-band-l {
+     left: 3%;
+}
+
+.wt-band-r {
+     right: 3%;
+}
+
+.wt-band {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: 10vw;
+     line-height: 0.78;
+     letter-spacing: -0.07em;
+     white-space: nowrap;
+     transform: scaleY(1.9);
+}
+
+.wt-band span:first-child {
+     padding-left: 28%;
+     font-family: var(--hand);
+     font-weight: 600;
+     letter-spacing: -0.02em;
+     color: var(--grey-2);
+}
+
+/* ---- FLOOR ---- */
+
+.wall-bottom {
+     bottom: 0;
+     left: 0;
+     width: 100%;
+     height: var(--depth);
+     transform-origin: center bottom;
+     transform: rotateX(90deg);
+     display: grid;
+     grid-template-rows: 15% 22% 28% 35%;
+}
+
+.wf {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     overflow: hidden;
+}
+
+.wf span {
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: 6.6vw;
+     line-height: 0.9;
+     letter-spacing: -0.065em;
+     white-space: nowrap;
+     transform: scaleY(1.9);
+}
+
+.wf-0 {
+     background: var(--ink);
+     color: var(--paper);
+}
+
+.wf-1 {
+     background: var(--paper);
+     color: var(--grey);
+}
+
+.wf-2 {
+     background: var(--paper-3);
+     color: var(--ink);
+}
+
+.wf-3 {
+     background: var(--ink);
+     color: var(--grey);
+}
+
+.wf-3 span {
+     font-size: 7.6vw;
+     transform: scaleY(2.2);
+}
+
+/* ---- RIGHT WALL ---- */
+
+.wall-right {
+     right: 0;
+     top: 0;
+     width: var(--depth);
+     height: 100%;
+     transform-origin: right center;
+     transform: rotateY(-90deg);
+     display: grid;
+     grid-template-columns: 26% 74%;
+}
+
+.wr-far {
+     position: relative;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     gap: 3vh;
+     background: var(--paper-2);
+     border-right: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.wr-rot {
+     top: 14%;
+     left: 8%;
+     font-family: var(--hand);
+     font-size: 30px;
+     font-weight: 600;
+     letter-spacing: 0;
+     text-transform: none;
+     transform: rotate(-10deg);
+}
+
+.wr-title {
+     padding: 0 8%;
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: 7vh;
+     line-height: 0.92;
+     letter-spacing: -0.06em;
+     color: var(--grey);
+}
+
+.wr-box {
+     position: relative;
+     display: flex;
+     flex-direction: column;
+     justify-content: space-between;
+     height: 34vh;
+     margin: 0 8%;
+     padding: 3vh 10%;
+     border-radius: 28px;
+     background: var(--ink);
+     color: var(--paper);
+}
+
+.wr-box .wmono {
+     position: static;
+     font-size: 11px;
+     color: var(--grey);
+}
+
+.wr-box strong {
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: 6.4vh;
+     line-height: 0.92;
+     letter-spacing: -0.05em;
+}
+
+.wr-near {
+     position: relative;
+     overflow: hidden;
+     background: var(--paper);
+}
+
+.wr-name {
+     top: 10%;
+     left: 5%;
+}
+
+.wr-ch {
+     top: 5%;
+     right: 5%;
+     font-family: var(--hand);
+     font-size: 32px;
+     font-weight: 600;
+     letter-spacing: 0;
+     text-transform: none;
+     transform: rotate(-8deg);
+}
+
+.wr-shout {
+     position: absolute;
+     z-index: 2;
+     top: 18%;
+     left: 5%;
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: 12vh;
+     line-height: 0.88;
+     letter-spacing: -0.07em;
+     color: var(--grey);
+}
+
+.wr-shout em {
+     font-family: var(--hand);
+     font-style: normal;
+     font-weight: 700;
+     letter-spacing: 0;
+     color: var(--ink);
+}
+
+.wr-near img {
+     position: absolute;
+     right: -4%;
+     bottom: 0;
+     width: 80%;
+     height: 94%;
+     object-fit: contain;
+     object-position: right bottom;
+}
+
+/* ---- BACK WALL = THE SCREEN ---- */
+
+.wall-back {
+     inset: 0;
+     transform: translateZ(calc(var(--depth) * -1));
+     background-color: var(--paper);
+     background-image:
+          radial-gradient(rgba(23, 23, 23, 0.06) 1px, transparent 1.3px),
+          radial-gradient(ellipse 30% 45% at 82% 50%, rgba(23, 23, 23, 0.035), transparent 70%);
+     background-size:
+          6px 6px,
+          100% 100%;
+}
+
+/* =========================================================
+   SCREEN NAVBAR — copy of the real .navbar (same size + place),
+   so when the camera reaches the screen they line up perfectly.
+   Inner parts reuse Navbar.css classes (.navbar-logo, etc).
+   ========================================================= */
+
+
+
+.screen-nav .navbar-links span {
+     display: inline-block;
+     padding: 15px 20px;
+     border-radius: 40px;
+     color: #777;
+     font-size: 14px;
+     font-weight: 600;
+}
+
+.screen-nav .navbar-links span.active {
+     background: var(--ink);
+     color: var(--paper);
+}
+
+/* =========================================================
+   SCREEN WORD COLUMN
+   ========================================================= */
+
+.scol {
+     position: absolute;
+     top: 112px;
+     bottom: 0;
+     left: 0;
+     right: 0;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     padding-bottom: 2vh;
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: clamp(18px, 4.3vh, 48px);
+     line-height: 0.98;
+     letter-spacing: -0.04em;
+     text-transform: uppercase;
+     color: var(--ink);
+}
+
+.scol-line {
+     display: block;
+}
+
+.scol-word {
+     position: relative;
+     display: inline-block;
+}
+
+/* "MUM / BAI" lines — handwritten, like the hero notes */
+.scol-line.is-serif .scol-word {
+     font-family: var(--hand);
+     font-weight: 700;
+     font-size: 1.15em;
+     line-height: 0.85;
+     letter-spacing: 0;
+     text-transform: none;
+}
+
+/* ghost words that stretch out left / right */
+.echo {
+     position: absolute;
+     top: 0;
+     bottom: 0;
+     display: flex;
+     align-items: center;
+     font-family: var(--sans);
+     font-weight: 500;
+     letter-spacing: -0.03em;
+     white-space: nowrap;
+     color: var(--grey);
+     will-change: transform, filter;
+}
+
+.scol-line.is-serif .echo {
+     font-family: var(--hand);
+     font-weight: 600;
+     letter-spacing: 0;
+}
+
+.echo-l {
+     right: 100%;
+     padding-right: 0.14em;
+     transform-origin: right center;
+}
+
+.echo-r {
+     left: 100%;
+     padding-left: 0.14em;
+     transform-origin: left center;
+}
+
+/* =========================================================
+   2. CARD RIBBON
+   ========================================================= */
+
+.about-ribbon {
+     --cw: clamp(240px, 30vw, 580px);
+     --ch: calc(var(--cw) * 0.62);
+
+     position: absolute;
+     left: 50%;
+     top: 50%;
+     width: 0;
+     height: 0;
+     transform-style: preserve-3d;
+     pointer-events: none;
+}
+
+.ribbon-spin {
+     position: absolute;
+     transform-style: preserve-3d;
+}
+
+.ribbon-slot {
+     --radius: calc(var(--cw) * var(--n) / 6.2832);
+
+     position: absolute;
+     left: calc(var(--cw) / -2);
+     top: calc(var(--ch) / -2);
+     width: var(--cw);
+     height: var(--ch);
+     transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--radius));
+     backface-visibility: hidden;
+}
+
+.rcard {
+     position: relative;
+     width: 100%;
+     height: 100%;
+     overflow: hidden;
+     padding: 5.5% 6%;
+     border-radius: 22px;
+     font-size: calc(var(--cw) / 24);
+     font-family: var(--sans);
+     border: 1px solid rgba(23, 23, 23, 0.08);
+     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.08);
+}
+
+.rc-black {
+     background: var(--ink);
+     color: var(--paper);
+}
+
+.rc-white {
+     background: #fff;
+     color: var(--ink);
+}
+
+.rc-orange {
+     background: var(--paper-3);
+     color: var(--ink);
+}
+
+.rc-mono {
+     display: block;
+     font-size: 0.45em;
+     font-weight: 700;
+     letter-spacing: 0.3em;
+     text-transform: uppercase;
+     opacity: 0.6;
+}
+
+.rc-foot {
+     position: absolute;
+     left: 6%;
+     bottom: 7%;
+}
+
+.rc-anton {
+     display: block;
+     font-family: var(--sans);
+     font-weight: 800;
+     line-height: 0.9;
+     letter-spacing: -0.06em;
+}
+
+.rc-anton em {
+     font-family: var(--hand);
+     font-style: normal;
+     font-weight: 700;
+     letter-spacing: 0;
+     color: var(--grey);
+}
+
+.rc-giant {
+     font-size: 4.2em;
+}
+
+.rc-huge {
+     font-size: 3.4em;
+}
+
+.rc-big {
+     font-size: 2.3em;
+}
+
+.rc-mid {
+     font-size: 1.4em;
+}
+
+/* intro */
+.rc-intro .rc-strip {
+     display: inline-block;
+     margin: 1em 0 0.5em;
+     padding: 0.35em 0.9em;
+     border-radius: 999px;
+     background: var(--paper);
+     color: var(--ink);
+     font-size: 0.7em;
+     font-weight: 700;
+     letter-spacing: 0.25em;
+}
+
+/* photo (sketch portrait on paper) */
+.rc-photo {
+     background: var(--paper);
+}
+
+.rc-photo img {
+     position: absolute;
+     right: 0;
+     bottom: 0;
+     width: 72%;
+     height: 100%;
+     object-fit: cover;
+     object-position: center top;
+}
+
+.rc-tear {
+     position: absolute;
+     right: 6%;
+     top: 10%;
+     width: 50%;
+     aspect-ratio: 1;
+     border: 1.5px solid var(--ink);
+     border-radius: 50%;
+     transform: rotate(-12deg) scaleX(0.8);
+     opacity: 0.25;
+}
+
+.rc-photo .rc-mono {
+     position: relative;
+     z-index: 2;
+}
+
+.rc-photo-name {
+     position: absolute;
+     z-index: 2;
+     left: 6%;
+     bottom: 7%;
+     font-size: 2.1em;
+     color: var(--grey);
+}
+
+.rc-photo-dark {
+     background: var(--paper-2);
+     color: var(--ink);
+}
+
+.rc-photo-dark img {
+     width: 100%;
+     object-fit: cover;
+}
+
+.rc-label-orange {
+     position: absolute;
+     z-index: 2;
+     left: 6%;
+     bottom: 8%;
+     padding: 0.1em 0.2em;
+     font-family: var(--hand);
+     font-size: 1.9em;
+     font-weight: 700;
+     color: var(--ink);
+     transform: rotate(-6deg);
+}
+
+/* stat split */
+.rc-split {
+     display: grid;
+     grid-template-rows: 64% 36%;
+     padding: 0;
+}
+
+.rc-split-top,
+.rc-split-bottom {
+     padding: 5% 6%;
+}
+
+.rc-split-top {
+     display: flex;
+     flex-direction: column;
+     justify-content: space-between;
+}
+
+.rc-split-top .rc-giant {
+     color: var(--ink);
+}
+
+.rc-split-bottom {
+     display: flex;
+     align-items: center;
+}
+
+/* clean */
+.rc-clean .rc-big {
+     margin-top: 0.4em;
+     font-size: 2.1em;
+}
+
+.rc-pills {
+     display: flex;
+     gap: 0.4em;
+     margin-top: 0.8em;
+}
+
+.rc-pills span {
+     padding: 0.35em 0.8em;
+     border: 1px solid rgba(250, 249, 246, 0.3);
+     border-radius: 99px;
+     font-size: 0.42em;
+     font-weight: 700;
+     letter-spacing: 0.15em;
+}
+
+.rc-dot {
+     position: absolute;
+     right: 6%;
+     bottom: 8%;
+     width: 1.4em;
+     height: 1.4em;
+     border-radius: 50%;
+     background: var(--paper);
+}
+
+/* toolkit */
+.rc-grid {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr);
+     gap: 0.35em;
+     margin-top: 0.8em;
+}
+
+.rc-grid span {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     height: 1.9em;
+     border-radius: 999px;
+     font-size: 0.7em;
+     font-weight: 700;
+}
+
+.tile-0 {
+     background: var(--ink);
+     color: #fff;
+}
+
+.tile-1 {
+     background: var(--paper-3);
+     color: var(--ink);
+}
+
+.tile-2 {
+     border: 1px solid rgba(23, 23, 23, 0.2);
+}
+
+/* services */
+.rc-services {
+     display: grid;
+     grid-template-columns: 40% 60%;
+     gap: 4%;
+}
+
+.rc-services ul {
+     margin: 0;
+     padding: 0;
+     list-style: none;
+     align-self: center;
+}
+
+.rc-services li {
+     padding: 0.45em 0.7em;
+     border-bottom: 1px solid rgba(250, 249, 246, 0.12);
+     font-size: 0.7em;
+     font-weight: 700;
+     letter-spacing: 0.05em;
+}
+
+.rc-services li small {
+     margin-right: 0.6em;
+     font-size: 0.75em;
+     opacity: 0.5;
+}
+
+.rc-services li.on {
+     border-radius: 999px;
+     background: var(--paper);
+     color: var(--ink);
+}
+
+/* ideas */
+.rc-ideas .rc-big {
+     margin-top: 0.5em;
+}
+
+.rc-ideas-box {
+     position: absolute;
+     top: 8%;
+     right: 5%;
+     bottom: 8%;
+     width: 34%;
+     display: flex;
+     flex-direction: column;
+     justify-content: space-between;
+     padding: 6%;
+     border-radius: 18px;
+}
+
+.rc-asterisk {
+     font-size: 2.6em;
+     line-height: 1;
+}
+
+.rc-ideas-box .rc-anton {
+     font-size: 1.8em;
+}
+
+/* years */
+.rc-years .rc-giant {
+     margin-top: 0.15em;
+     font-size: 5.2em;
+}
+
+/* location */
+.rc-dots {
+     position: absolute;
+     inset: 0;
+     background-image: radial-gradient(rgba(250, 249, 246, 0.35) 1.3px, transparent 1.5px);
+     background-size: 0.8em 0.8em;
+     mask-image: radial-gradient(ellipse 45% 55% at 72% 50%, #000 40%, transparent 70%);
+     -webkit-mask-image: radial-gradient(ellipse 45% 55% at 72% 50%, #000 40%, transparent 70%);
+}
+
+.rc-location .rc-big {
+     position: relative;
+     margin-top: 1em;
+     font-size: 2.8em;
+}
+
+/* ai */
+.rc-ai .rc-giant {
+     margin-top: 0.1em;
+}
+
+/* talk */
+.rc-talk {
+     background: var(--ink);
+     color: var(--paper);
+}
+
+.rc-talk .rc-giant {
+     margin-top: 0.3em;
+     font-size: 3.8em;
+}
+
+/* work */
+.rc-thumbs {
+     display: grid;
+     grid-template-columns: repeat(4, 1fr);
+     gap: 0.4em;
+     height: 52%;
+     margin: 0.7em 0;
+}
+
+.rc-thumbs span {
+     border-radius: 12px;
+}
+
+.rc-thumbs .t1 {
+     background: var(--ink);
+}
+
+.rc-thumbs .t2 {
+     background: var(--paper-3);
+}
+
+.rc-thumbs .t3 {
+     background: repeating-linear-gradient(45deg, rgba(23, 23, 23, 0.5) 0 1px, transparent 1px 7px);
+}
+
+.rc-thumbs .t4 {
+     background: var(--grey-2);
+}
+
+/* open */
+.rc-open .rc-giant {
+     margin-top: 0.5em;
+     font-size: 3.4em;
+}
+
+.rc-live {
+     display: inline-block;
+     width: 0.26em;
+     height: 0.26em;
+     margin: 0 0.15em 0.12em 0;
+     border-radius: 50%;
+     background: #3ecf6e;
+     vertical-align: middle;
+     box-shadow: 0 0 0 0.08em rgba(62, 207, 110, 0.3);
+}
+
+/* =========================================================
+   3. MARQUEE
+   ========================================================= */
+
+.about-marquee {
+     position: relative;
+     z-index: 2;
+     overflow: hidden;
+     background: var(--ink);
+     color: var(--paper);
+}
+
+.marquee-track {
+     display: flex;
+     width: max-content;
+     will-change: transform;
+}
+
+.marquee-group {
+     display: flex;
+     flex-shrink: 0;
+}
+
+.marquee-group span {
+     padding: 0.08em 0.2em 0.06em;
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: clamp(64px, 9vw, 170px);
+     line-height: 1;
+     letter-spacing: -0.07em;
+     white-space: nowrap;
+}
+
+.marquee-group i {
+     display: inline-block;
+     margin-left: 0.2em;
+     font-style: normal;
+     font-weight: 400;
+     color: var(--grey);
+}
+
+.about-marquee-meta {
+     display: flex;
+     justify-content: space-between;
+     padding: 24px 4%;
+     font-size: 11px;
+     font-weight: 700;
+     letter-spacing: 4px;
+     color: var(--ink);
+}
+
+.about-marquee-meta b {
+     font-family: var(--hand);
+     font-size: 20px;
+     font-weight: 700;
+     letter-spacing: 0;
+     color: var(--muted);
+}
+
+/* =========================================================
+   4. BIO
+   ========================================================= */
+
+.about-container {
+     max-width: 1500px;
+     margin: auto;
+     padding: 90px 5% 80px;
+}
+
+.about-heading {
+     display: flex;
+     flex-direction: column;
+     margin: 0;
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: clamp(54px, 9vw, 160px);
+     line-height: 0.9;
+     letter-spacing: -0.07em;
+     color: var(--grey);
+     overflow: hidden;
+}
+
+.about-heading span {
+     display: block;
+}
+
+.about-heading em {
+     font-family: var(--hand);
+     font-style: normal;
+     font-weight: 700;
+     letter-spacing: -0.01em;
+     color: var(--ink);
+}
+
+.about-content {
+     display: grid;
+     grid-template-columns: 1fr 1.3fr;
+     gap: 50px;
+     margin-top: 100px;
+}
+
+.about-small-label {
+     font-size: 12px;
+     font-weight: 700;
+     letter-spacing: 5px;
+     color: var(--ink);
+}
+
+.about-description {
+     max-width: 650px;
+}
+
+.about-description p {
+     margin: 0 0 25px;
+     font-size: clamp(17px, 1.4vw, 21px);
+     line-height: 1.8;
+     color: var(--text);
+}
+
+.about-description strong {
+     color: var(--ink);
+}
+
+.about-link {
+     display: inline-flex;
+     align-items: center;
+     gap: 14px;
+     margin-top: 20px;
+     padding: 17px 26px;
+     border-radius: 999px;
+     background: var(--ink);
+     color: #fff;
+     text-decoration: none;
+     font-size: 13px;
+     font-weight: 700;
+     letter-spacing: 1.5px;
+     transition: gap 0.3s ease;
+}
+
+.about-link:hover {
+     gap: 22px;
+}
+
+.about-stats {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr);
+     gap: 30px;
+     margin-top: 110px;
+     padding-top: 40px;
+     border-top: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+.about-stat h3 {
+     margin: 0 0 10px;
+     font-family: var(--sans);
+     font-weight: 800;
+     font-size: clamp(56px, 7vw, 110px);
+     line-height: 1;
+     letter-spacing: -0.07em;
+     color: var(--ink);
+}
+
+.about-stat h3 span {
+     color: var(--grey);
+}
+
+.about-stat p {
+     margin: 0;
+     font-size: 11px;
+     font-weight: 700;
+     letter-spacing: 3px;
+     color: var(--muted);
+}
+
+.about-bottom {
+     display: flex;
+     justify-content: space-between;
+     margin-top: 90px;
+     padding-top: 25px;
+     border-top: 1px solid rgba(23, 23, 23, 0.12);
+     font-size: 11px;
+     font-weight: 700;
+     letter-spacing: 3px;
+     color: var(--muted);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+     .about-viewport {
+          perspective: 600px;
+     }
+
+     .about-room {
+          --depth: 720px;
+     }
+
+     .wmono {
+          font-size: 11px;
+          letter-spacing: 3px;
+     }
+
+     .wl-tag {
+          font-size: 13px;
+     }
+
+     .wr-shout {
+          font-size: 8vh;
+     }
+
+     .screen-nav .navbar-links span {
+          padding: 11px 10px;
+          font-size: 12px;
+     }
+
+     .scol {
+          top: 100px;
+          font-size: min(3.9vh, 5.4vw);
+     }
+
+     .about-content {
+          grid-template-columns: 1fr;
+          gap: 30px;
+          margin-top: 60px;
+     }
+
+     .about-stats {
+          gap: 15px;
+          margin-top: 70px;
+     }
+
+     .about-stat p,
+     .about-bottom {
+          font-size: 9px;
+          letter-spacing: 2px;
+     }
+
+     .about-bottom {
+          gap: 20px;
+     }
+}
+
+@media (max-width: 650px) {
+     .screen-nav {
+          top: 12px;
+          width: 94%;
+          height: 65px;
+          padding: 0 20px;
+          border-radius: 15px;
+     }
+
+     .screen-nav .navbar-links {
+          display: none;
+     }
+
+     .screen-nav .navbar-contact {
+          margin-left: auto;
+          margin-right: 16px;
+     }
+
+     .scol {
+          top: 88px;
+     }
+}
