@@ -8,7 +8,6 @@ const navLinks = [
   { name: "About", href: "#about" },
   { name: "Work", href: "#work" },
   { name: "Skill", href: "#Skill" },
-  { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {

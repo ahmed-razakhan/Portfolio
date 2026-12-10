@@ -1,0 +1,242 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+.ld-root {
+     --ld-black: #171715;
+     --ld-white: #f2f0e9;
+     --ld-bg: #f2f0e9;
+     --ld-accent: #85847d;
+     --ld-muted: #a5a299;
+     --ld-line: rgba(23, 23, 21, 0.15);
+
+     position: fixed;
+     inset: 0;
+     z-index: 10000;
+
+     overflow: hidden;
+
+     color: var(--ld-black);
+     background: var(--ld-bg);
+
+     pointer-events: none;
+     isolation: isolate;
+}
+
+/* Background texture */
+
+.ld-root::before {
+     content: "";
+     position: absolute;
+     inset: 0;
+     z-index: -1;
+
+     background:
+          radial-gradient(ellipse at 50% 50%,
+               rgba(255, 255, 255, 0.75),
+               transparent 70%),
+          linear-gradient(135deg,
+               rgba(255, 255, 255, 0.25),
+               transparent 60%);
+
+     pointer-events: none;
+}
+
+/* Full-screen SVG */
+
+.ld-stage {
+     position: absolute;
+     inset: 0;
+
+     width: 100%;
+     height: 100%;
+}
+
+.ld-bg {
+     fill: var(--ld-bg);
+}
+
+.ld-star-white {
+     fill: var(--ld-black);
+     opacity: 0.7;
+}
+
+.ld-star-lime {
+     fill: var(--ld-accent);
+}
+
+.ld-hole-layer {
+     fill: #e5e1d7;
+     opacity: 0;
+     visibility: hidden;
+}
+
+/* Top information row */
+
+.ld-info {
+     position: absolute;
+     top: clamp(14px, 2.4vh, 26px);
+     left: 0;
+     right: 0;
+
+     display: grid;
+     grid-template-columns: 48% 24% 28%;
+
+     padding: 0 clamp(16px, 1.6vw, 28px);
+
+     font-family: "DM Sans", sans-serif;
+     font-size: 11px;
+     font-weight: 500;
+     line-height: 1.35;
+
+     letter-spacing: 0.04em;
+
+     color: var(--ld-accent);
+}
+
+.ld-info>div {
+     transition: color 0.3s ease;
+}
+
+.ld-info>div:last-child {
+     text-align: right;
+}
+
+/* Main rolling counter */
+
+.ld-count {
+     position: absolute;
+
+     left: clamp(10px, 1.2vw, 24px);
+     bottom: clamp(18px, 4vh, 48px);
+
+     display: flex;
+     align-items: flex-end;
+
+     font-family:
+          "Instrument Serif",
+          "Bodoni Moda",
+          "Didot",
+          Georgia,
+          serif;
+
+     font-weight: 400;
+
+     font-size: clamp(130px, 36vh, 400px);
+
+     line-height: 1;
+     letter-spacing: -0.04em;
+
+     color: var(--ld-black);
+
+     font-variant-numeric: lining-nums;
+
+     transform-origin: left bottom;
+     will-change: transform;
+}
+
+/* Individual digits */
+
+.ld-digit {
+     --cell: 1.3em;
+
+     display: block;
+
+     height: var(--cell);
+     overflow: hidden;
+
+     transform: scaleY(1.22);
+     transform-origin: center bottom;
+}
+
+.ld-strip {
+     display: block;
+     will-change: transform;
+}
+
+.ld-strip span {
+     display: block;
+
+     height: var(--cell);
+     line-height: var(--cell);
+
+     text-align: center;
+}
+
+/* Progress accent */
+
+.ld-progress {
+     position: absolute;
+
+     left: 5%;
+     right: 5%;
+     bottom: 5%;
+
+     height: 2px;
+
+     background: var(--ld-line);
+}
+
+.ld-progress i {
+     display: block;
+
+     width: 0;
+     height: 100%;
+
+     background: var(--ld-black);
+     transform-origin: left center;
+}
+
+/* Optional labels */
+
+.ld-label {
+     color: var(--ld-accent);
+
+     font-family: "DM Sans", sans-serif;
+     font-size: 10px;
+     letter-spacing: 0.12em;
+     text-transform: uppercase;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+     .ld-info {
+          grid-template-columns: 1fr 1fr;
+
+          row-gap: 10px;
+
+          font-size: 10px;
+     }
+
+     .ld-info>div:nth-child(2) {
+          display: none;
+     }
+
+     .ld-count {
+          font-size: clamp(110px, 26vh, 230px);
+          bottom: 6vh;
+     }
+}
+
+/* Smaller phones */
+
+@media (max-width: 380px) {
+     .ld-info {
+          font-size: 9px;
+     }
+
+     .ld-count {
+          font-size: 110px;
+     }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+     .ld-root *,
+     .ld-root *::before,
+     .ld-root *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+     }
+}

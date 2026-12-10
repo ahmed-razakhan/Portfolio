@@ -4,9 +4,16 @@
 
 html {
   scroll-behavior: auto;
+  /* stop wide decorations (marquee, big text, images) from creating a sideways scrollbar */
+  overflow-x: hidden;
+  /* fallback for older browsers */
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: hidden;
+  overflow-x: clip;
+  /* clip, not hidden: keeps sticky + GSAP pinning working */
   margin: 0;
   padding: 0;
   background: #faf9f6;
@@ -15,6 +22,8 @@ body {
 
 #root {
   width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
