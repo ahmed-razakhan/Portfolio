@@ -1,0 +1,577 @@
+
+/* =========================================
+   AK PORTFOLIO — WORK PAGE
+   LIGHT EDITORIAL DESIGN
+========================================= */
+
+.work-page {
+     --work-bg: #f9f8f5;
+     --work-black: #171717;
+     --work-white: #ffffff;
+     --work-gray: #858585;
+     --work-light-gray: #b5b5b5;
+     --work-border: rgba(23, 23, 23, 0.12);
+
+     background: var(--work-bg);
+     color: var(--work-black);
+     width: 100%;
+     overflow: clip;
+     font-family: "DM Sans", sans-serif;
+}
+
+.work-page * {
+     box-sizing: border-box;
+}
+
+/* INTRO */
+
+.work-intro {
+     min-height: 85vh;
+     padding: 150px 7vw 70px;
+     display: flex;
+     flex-direction: column;
+     justify-content: space-between;
+     background: var(--work-bg);
+}
+
+.work-intro-top,
+.work-list-heading {
+     display: flex;
+     justify-content: space-between;
+     font-family: "DM Mono", monospace;
+     font-size: 10px;
+     letter-spacing: 0.14em;
+     color: var(--work-gray);
+}
+
+.work-heading {
+     padding-top: 100px;
+}
+
+.work-eyebrow {
+     font-family: "DM Mono", monospace;
+     font-size: 11px;
+     letter-spacing: 0.2em;
+     margin-bottom: 22px;
+     color: var(--work-black);
+     font-weight: 600;
+}
+
+.work-heading h1 {
+     font-family: "Anton", sans-serif;
+     font-size: clamp(90px, 18vw, 250px);
+     line-height: 0.85;
+     letter-spacing: -0.045em;
+     margin: 0;
+     text-transform: uppercase;
+     color: var(--work-black);
+}
+
+.work-heading h1 span,
+.work-end h2 span {
+     color: #aaa9a6;
+}
+
+.work-intro-bottom {
+     display: flex;
+     justify-content: space-between;
+     align-items: flex-end;
+     margin-top: 60px;
+}
+
+.work-intro-bottom p {
+     font-size: 15px;
+     line-height: 1.8;
+     color: #777;
+}
+
+.work-scroll {
+     font-family: "DM Mono", monospace;
+     font-size: 10px;
+     letter-spacing: 0.16em;
+     color: var(--work-gray);
+}
+
+/* =========================================
+   PROJECT FALLING AREA
+========================================= */
+
+.work-pile {
+     position: relative;
+     height: 100vh;
+     min-height: 640px;
+     overflow: hidden;
+     background: #eeede9;
+     user-select: none;
+     -webkit-user-select: none;
+}
+
+.work-pile-bg {
+     position: absolute;
+     inset: 0;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     pointer-events: none;
+}
+
+.work-center-title {
+     font-family: "Anton", sans-serif;
+     font-size: clamp(100px, 18vw, 250px);
+     line-height: 0.8;
+     text-align: center;
+     letter-spacing: -0.04em;
+     color: rgba(23, 23, 23, 0.045);
+}
+
+.work-center-title span {
+     color: rgba(23, 23, 23, 0.1);
+}
+
+.work-pile-top,
+.work-pile-bottom {
+     position: absolute;
+     left: 5vw;
+     right: 5vw;
+     z-index: 2;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     gap: 20px;
+     font-family: "DM Mono", monospace;
+     font-size: 10px;
+     letter-spacing: 0.12em;
+     color: #777;
+}
+
+.work-pile-top {
+     top: 30px;
+}
+
+.work-pile-bottom {
+     bottom: 24px;
+     pointer-events: none;
+}
+
+.work-pile-controls {
+     display: flex;
+     gap: 18px;
+}
+
+.work-pile-controls button {
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+     background: none;
+     border: 0;
+     padding: 0;
+     color: var(--work-black);
+     font: inherit;
+     letter-spacing: inherit;
+     text-decoration: underline;
+     text-underline-offset: 4px;
+     cursor: pointer;
+     transition: opacity 0.3s ease;
+}
+
+.work-pile-controls button:hover {
+     opacity: 0.5;
+}
+
+/* =========================================
+   FALLING ELEMENTS
+========================================= */
+
+.pile-item {
+     position: absolute;
+     left: 0;
+     top: 0;
+     z-index: 1;
+     visibility: hidden;
+     transform-origin: center center;
+     will-change: transform;
+     cursor: grab;
+     -webkit-user-drag: none;
+}
+
+.pile-item:active {
+     cursor: grabbing;
+}
+
+/* =========================================
+   PROJECT CARDS
+========================================= */
+
+.pile-card {
+     display: block;
+     width: clamp(200px, 19vw, 290px);
+     padding: 7px 7px 12px;
+     background: #ffffff;
+     color: #171717;
+     text-decoration: none;
+     border: 1px solid rgba(23, 23, 23, 0.09);
+     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.09);
+     transition: box-shadow 0.4s ease;
+}
+
+.pile-card:hover {
+     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+}
+
+.pile-card-image {
+     position: relative;
+     aspect-ratio: 16 / 10;
+     overflow: hidden;
+     background: #e5e4e0;
+}
+
+.pile-card-image img {
+     position: relative;
+     z-index: 1;
+     width: 100%;
+     height: 100%;
+     display: block;
+     object-fit: cover;
+     pointer-events: none;
+     transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pile-card:hover .pile-card-image img {
+     transform: scale(1.06);
+}
+
+.pile-card-fallback {
+     position: absolute;
+     inset: 0;
+     display: grid;
+     place-items: center;
+     font-family: "Anton", sans-serif;
+     font-size: 64px;
+     color: rgba(23, 23, 23, 0.15);
+}
+
+.pile-card-arrow {
+     position: absolute;
+     right: 9px;
+     top: 9px;
+     z-index: 2;
+     width: 30px;
+     height: 30px;
+     border-radius: 50%;
+     background: #171717;
+     color: #fff;
+     display: grid;
+     place-items: center;
+     transition: transform 0.3s ease;
+}
+
+.pile-card:hover .pile-card-arrow {
+     transform: rotate(45deg);
+}
+
+.pile-card-meta {
+     display: flex;
+     justify-content: space-between;
+     padding: 10px 4px 0;
+     font-family: "DM Mono", monospace;
+     font-size: 9px;
+     color: #929292;
+}
+
+.pile-card h3 {
+     margin: 8px 4px 3px;
+     font-family: "Anton", sans-serif;
+     font-size: clamp(20px, 2vw, 28px);
+     font-weight: 400;
+     line-height: 1;
+     color: #171717;
+}
+
+.pile-card p {
+     margin: 0 4px;
+     font-family: "DM Mono", monospace;
+     font-size: 9px;
+     letter-spacing: 0.1em;
+     color: #888;
+}
+
+/* FLOATING PILLS */
+
+.pile-pill {
+     padding: 12px 20px;
+     border-radius: 999px;
+     background: #ffffff;
+     color: #171717;
+     font-family: "DM Mono", monospace;
+     font-size: 12px;
+     letter-spacing: 0.06em;
+     white-space: nowrap;
+     border: 1px solid rgba(23, 23, 23, 0.12);
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.pile-pill.is-dark {
+     background: #171717;
+     color: #ffffff;
+     border: 1px solid #171717;
+}
+
+.pile-pill.is-accent {
+     background: #d8d7d2;
+     color: #171717;
+     border: 1px solid #d8d7d2;
+}
+
+/* FLOATING CIRCLES */
+
+.pile-circle {
+     width: 104px;
+     height: 104px;
+     border-radius: 50%;
+     background: #171717;
+     color: #fff;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     gap: 2px;
+     text-align: center;
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.pile-circle strong {
+     font-family: "Anton", sans-serif;
+     font-size: 34px;
+     font-weight: 400;
+     line-height: 1;
+}
+
+.pile-circle span {
+     font-family: "DM Mono", monospace;
+     font-size: 8px;
+     letter-spacing: 0.1em;
+}
+
+.pile-circle.is-dark {
+     background: #dcdad5;
+     color: #171717;
+}
+
+/* =========================================
+   PROJECT ARCHIVE
+========================================= */
+
+.work-list {
+     padding: 120px 7vw;
+     background: var(--work-bg);
+}
+
+.work-list-heading {
+     padding-bottom: 25px;
+     border-bottom: 1px solid var(--work-border);
+}
+
+.work-list-item {
+     display: grid;
+     grid-template-columns: 70px 1.5fr 1fr 30px;
+     gap: 20px;
+     align-items: center;
+     padding: 30px 0;
+     border-bottom: 1px solid var(--work-border);
+     color: var(--work-black);
+     text-decoration: none;
+     transition: padding 0.3s ease;
+}
+
+.work-list-item:hover {
+     padding-left: 15px;
+     padding-right: 15px;
+}
+
+.work-list-number {
+     font-family: "DM Mono", monospace;
+     color: #999;
+     font-size: 12px;
+}
+
+.work-list-name h2 {
+     font-family: "Anton", sans-serif;
+     font-size: clamp(25px, 4vw, 48px);
+     margin: 0;
+     font-weight: 400;
+     transition: color 0.3s ease;
+}
+
+.work-list-item:hover .work-list-name h2 {
+     color: #888;
+}
+
+.work-list-name span {
+     font-family: "DM Mono", monospace;
+     font-size: 9px;
+     color: #888;
+}
+
+.work-list-stack {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 7px;
+}
+
+.work-list-stack span {
+     border: 1px solid rgba(23, 23, 23, 0.15);
+     padding: 7px 10px;
+     font-family: "DM Mono", monospace;
+     font-size: 9px;
+     color: #777;
+}
+
+.work-list-item>svg {
+     color: #171717;
+     transition: transform 0.3s ease;
+}
+
+.work-list-item:hover>svg {
+     transform: translate(5px, -5px);
+}
+
+/* =========================================
+   END SECTION
+========================================= */
+
+.work-end {
+     min-height: 75vh;
+     padding: 100px 7vw;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: flex-start;
+     border-top: 1px solid var(--work-border);
+     background: #f4f3ef;
+}
+
+.work-end>p {
+     font-family: "DM Mono", monospace;
+     font-size: 11px;
+     letter-spacing: 0.15em;
+     color: #888;
+}
+
+.work-end h2 {
+     font-family: "Anton", sans-serif;
+     font-size: clamp(65px, 12vw, 160px);
+     line-height: 0.9;
+     margin: 30px 0 45px;
+     font-weight: 400;
+     color: #171717;
+}
+
+.work-contact-link {
+     display: inline-flex;
+     align-items: center;
+     gap: 25px;
+     background: #171717;
+     color: #ffffff;
+     text-decoration: none;
+     padding: 18px 25px;
+     font-family: "DM Mono", monospace;
+     font-size: 11px;
+     border: 1px solid #171717;
+     border-radius: 999px;
+     transition: all 0.3s ease;
+}
+
+.work-contact-link:hover {
+     background: transparent;
+     color: #171717;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+     .work-intro {
+          min-height: 75vh;
+          padding: 120px 6vw 50px;
+     }
+
+     .work-heading {
+          padding-top: 80px;
+     }
+
+     .work-intro-bottom {
+          gap: 20px;
+          align-items: flex-start;
+          flex-direction: column;
+     }
+
+     .work-pile {
+          height: 92vh;
+          min-height: 600px;
+     }
+
+     .work-pile-top {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+     }
+
+     .pile-card {
+          width: 44vw;
+          max-width: 220px;
+          padding: 5px 5px 9px;
+     }
+
+     .pile-card h3 {
+          font-size: 17px;
+     }
+
+     .pile-card p {
+          font-size: 7px;
+     }
+
+     .pile-pill {
+          padding: 9px 14px;
+          font-size: 10px;
+     }
+
+     .pile-circle {
+          width: 78px;
+          height: 78px;
+     }
+
+     .pile-circle strong {
+          font-size: 24px;
+     }
+
+     .pile-circle span {
+          font-size: 6px;
+     }
+
+     .work-list {
+          padding: 80px 6vw;
+     }
+
+     .work-list-item {
+          grid-template-columns: 35px 1fr 25px;
+          gap: 10px;
+          padding: 22px 0;
+     }
+
+     .work-list-stack {
+          display: none;
+     }
+
+     .work-end {
+          min-height: 60vh;
+          padding: 80px 6vw;
+     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+     .pile-card-image img {
+          transition: none;
+     }
+}
+

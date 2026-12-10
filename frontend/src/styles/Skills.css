@@ -1,0 +1,549 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;800&display=swap");
+
+/* =========================================
+   SKILLS — LIGHT EDITORIAL THEME
+========================================= */
+
+.skills-page {
+     --sk-bg: #f2f0e9;
+     --sk-ink: #171715;
+     --sk-mute: #85847d;
+     --sk-line: rgba(23, 23, 21, 0.15);
+     --sk-card: rgba(249, 248, 243, 0.94);
+     --sk-accent: #a69d88;
+
+     position: relative;
+     width: 100%;
+     height: 100vh;
+     min-height: 560px;
+
+     background: var(--sk-bg);
+     color: var(--sk-ink);
+
+     overflow: hidden;
+     font-family: "DM Sans", sans-serif;
+     isolation: isolate;
+}
+
+/* =========================================
+   GRID STAGE
+========================================= */
+
+.skills-stage {
+     position: absolute;
+     inset: 0;
+     cursor: grab;
+}
+
+.skills-page .is-dragging {
+     cursor: grabbing;
+}
+
+.skills-page .is-hovering {
+     cursor: pointer;
+}
+
+/* Soft editorial vignette */
+
+.skills-page::after {
+     content: "";
+     position: absolute;
+     inset: 0;
+
+     pointer-events: none;
+
+     background:
+          linear-gradient(to bottom,
+               var(--sk-bg) 0%,
+               transparent 15%,
+               transparent 84%,
+               var(--sk-bg) 100%),
+          radial-gradient(120% 90% at 50% 55%,
+               transparent 55%,
+               rgba(40, 36, 28, 0.07) 100%);
+
+     z-index: 1;
+}
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.skills-top {
+     position: absolute;
+     top: 0;
+     left: 0;
+     right: 0;
+
+     z-index: 3;
+
+     display: flex;
+     justify-content: space-between;
+     align-items: flex-start;
+
+     padding: 96px 2.6vw 0;
+
+     pointer-events: none;
+}
+
+.skills-coord {
+     font-family: "DM Mono", monospace;
+     font-size: 12px;
+     letter-spacing: 0.04em;
+
+     color: var(--sk-mute);
+
+     min-width: 110px;
+     font-variant-numeric: tabular-nums;
+}
+
+.skills-coord:last-child {
+     text-align: right;
+}
+
+.skills-head {
+     text-align: center;
+}
+
+.skills-kicker {
+     margin: 0 0 12px;
+
+     font-family: "DM Mono", monospace;
+     font-size: 11px;
+     letter-spacing: 0.16em;
+
+     color: var(--sk-mute);
+     text-transform: uppercase;
+}
+
+.skills-title {
+     margin: 0;
+
+     font-size: clamp(32px, 4vw, 58px);
+     font-weight: 800;
+
+     letter-spacing: -0.065em;
+     line-height: 0.95;
+}
+
+.skills-title span {
+     color: #aaa79e;
+}
+
+/* =========================================
+   FILTER CHIPS
+========================================= */
+
+.skills-filters {
+     position: absolute;
+     z-index: 3;
+
+     left: 50%;
+     bottom: 96px;
+
+     transform: translateX(-50%);
+
+     display: flex;
+     gap: 6px;
+
+     padding: 6px;
+
+     max-width: calc(100% - 32px);
+     overflow-x: auto;
+
+     scrollbar-width: none;
+
+     background: rgba(249, 248, 243, 0.88);
+
+     backdrop-filter: blur(16px);
+     -webkit-backdrop-filter: blur(16px);
+
+     border: 1px solid var(--sk-line);
+     border-radius: 999px;
+
+     box-shadow: 0 8px 35px rgba(40, 35, 25, 0.045);
+}
+
+.skills-filters::-webkit-scrollbar {
+     display: none;
+}
+
+.skills-filters button {
+     --chip: #171715;
+
+     flex: none;
+
+     display: inline-flex;
+     align-items: center;
+     gap: 8px;
+
+     border: 1px solid transparent;
+     border-radius: 999px;
+
+     padding: 9px 15px;
+
+     background: transparent;
+     color: #77756e;
+
+     font-family: "DM Mono", monospace;
+     font-size: 10px;
+     letter-spacing: 0.08em;
+
+     cursor: pointer;
+
+     transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s ease;
+}
+
+.skills-filters button i {
+     width: 7px;
+     height: 7px;
+
+     border-radius: 50%;
+     background: var(--chip);
+}
+
+.skills-filters button:hover {
+     color: var(--sk-ink);
+     background: rgba(23, 23, 21, 0.055);
+}
+
+.skills-filters button.active {
+     background: var(--sk-ink);
+     color: #f2f0e9;
+}
+
+.skills-filters button.active i {
+     background: #f2f0e9;
+}
+
+.skills-filters button:focus-visible {
+     outline: 2px solid var(--sk-ink);
+     outline-offset: 3px;
+}
+
+/* =========================================
+   HOVER CARD
+========================================= */
+
+.skills-card {
+     position: absolute;
+     top: 0;
+     left: 0;
+
+     z-index: 4;
+
+     width: 254px;
+     padding: 18px 18px 16px;
+
+     background: var(--sk-card);
+
+     backdrop-filter: blur(18px);
+     -webkit-backdrop-filter: blur(18px);
+
+     border: 1px solid rgba(23, 23, 21, 0.14);
+     border-radius: 5px;
+
+     box-shadow:
+          0 15px 45px rgba(25, 24, 20, 0.08),
+          0 2px 8px rgba(25, 24, 20, 0.035);
+
+     pointer-events: none;
+
+     opacity: 0;
+     scale: 0.94;
+
+     transition:
+          opacity 0.2s ease,
+          scale 0.25s ease;
+
+     will-change: transform;
+}
+
+.skills-card.show {
+     opacity: 1;
+     scale: 1;
+}
+
+.skills-card-kicker {
+     margin: 0 0 8px;
+
+     font-family: "DM Mono", monospace;
+     font-size: 10px;
+     letter-spacing: 0.12em;
+
+     color: var(--sk-mute);
+     text-transform: uppercase;
+}
+
+.skills-card h3 {
+     margin: 0 0 8px;
+
+     font-size: 26px;
+     font-weight: 800;
+
+     letter-spacing: -0.045em;
+     color: var(--sk-ink);
+}
+
+.skills-card-note {
+     margin: 0 0 16px;
+
+     font-size: 13px;
+     line-height: 1.55;
+
+     color: #77756e;
+}
+
+.skills-card-bar {
+     height: 3px;
+
+     background: rgba(23, 23, 21, 0.10);
+
+     border-radius: 3px;
+     overflow: hidden;
+}
+
+.skills-card-bar span {
+     display: block;
+     height: 100%;
+
+     background: var(--sk-ink);
+
+     border-radius: 3px;
+
+     transition: width 0.5s ease;
+}
+
+.skills-card-meta,
+.skills-card-hint {
+     display: flex;
+     justify-content: space-between;
+
+     margin-top: 9px;
+
+     font-family: "DM Mono", monospace;
+     font-size: 10px;
+     letter-spacing: 0.07em;
+
+     color: var(--sk-mute);
+}
+
+/* =========================================
+   TICKER PILL
+========================================= */
+
+.skills-ticker {
+     position: absolute;
+     z-index: 3;
+
+     left: 50%;
+     bottom: 36px;
+
+     transform: translateX(-50%);
+
+     width: min(540px, calc(100% - 32px));
+
+     padding: 13px 0;
+
+     overflow: hidden;
+
+     background: rgba(249, 248, 243, 0.88);
+
+     backdrop-filter: blur(12px);
+     -webkit-backdrop-filter: blur(12px);
+
+     border: 1px solid rgba(23, 23, 21, 0.17);
+     border-radius: 5px;
+
+     box-shadow: 0 5px 25px rgba(40, 35, 25, 0.035);
+
+     mask-image: linear-gradient(to right,
+               transparent,
+               #000 8%,
+               #000 92%,
+               transparent);
+
+     -webkit-mask-image: linear-gradient(to right,
+               transparent,
+               #000 8%,
+               #000 92%,
+               transparent);
+}
+
+.skills-ticker-track {
+     display: flex;
+     width: max-content;
+
+     animation: skills-marquee 48s linear infinite;
+}
+
+.skills-ticker-track span {
+     display: flex;
+     flex: none;
+}
+
+.skills-ticker em {
+     font-style: normal;
+     white-space: pre;
+
+     font-family: "DM Mono", monospace;
+     font-weight: 500;
+
+     font-size: 12px;
+     letter-spacing: 0.08em;
+
+     color: var(--sk-ink);
+
+     padding-right: 10px;
+}
+
+.skills-ticker:hover .skills-ticker-track {
+     animation-play-state: paused;
+}
+
+@keyframes skills-marquee {
+     to {
+          transform: translateX(-50%);
+     }
+}
+
+/* =========================================
+   HINT
+========================================= */
+
+.skills-hint {
+     position: absolute;
+     z-index: 3;
+
+     right: 2.6vw;
+     bottom: 44px;
+
+     margin: 0;
+
+     font-family: "DM Mono", monospace;
+     font-size: 10px;
+     letter-spacing: 0.12em;
+
+     color: var(--sk-mute);
+
+     pointer-events: none;
+}
+
+/* =========================================
+   SCREEN READER
+========================================= */
+
+.skills-sr {
+     position: absolute;
+
+     width: 1px;
+     height: 1px;
+
+     overflow: hidden;
+
+     clip: rect(0 0 0 0);
+     white-space: nowrap;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+     .skills-hint {
+          display: none;
+     }
+
+     .skills-coord {
+          display: none;
+     }
+
+     .skills-top {
+          justify-content: center;
+          padding-top: 88px;
+     }
+
+     .skills-title {
+          font-size: clamp(34px, 8vw, 48px);
+     }
+
+     .skills-filters {
+          bottom: 92px;
+     }
+
+     /* Card docks above filter chips on touch devices */
+
+     .skills-card {
+          transform: none !important;
+
+          top: auto;
+          left: 50%;
+          bottom: 150px;
+
+          translate: -50% 0;
+     }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+     .skills-page {
+          min-height: 620px;
+     }
+
+     .skills-top {
+          padding-top: 72px;
+     }
+
+     .skills-title {
+          font-size: 38px;
+     }
+
+     .skills-kicker {
+          font-size: 9px;
+     }
+
+     .skills-filters {
+          bottom: 88px;
+
+          width: calc(100% - 24px);
+          justify-content: flex-start;
+
+          border-radius: 30px;
+     }
+
+     .skills-filters button {
+          padding: 9px 12px;
+          font-size: 9px;
+     }
+
+     .skills-card {
+          width: min(254px, calc(100% - 36px));
+          bottom: 148px;
+     }
+
+     .skills-ticker {
+          bottom: 25px;
+          width: calc(100% - 32px);
+     }
+
+     .skills-ticker em {
+          font-size: 11px;
+     }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+     .skills-ticker-track {
+          animation-duration: 160s;
+     }
+}
